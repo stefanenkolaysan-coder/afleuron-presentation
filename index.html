@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Защита проекта: Afleuron</title>
     
-    <!-- Единые шрифты -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
     
     <style>
@@ -15,6 +15,8 @@
             --text-main: #e8e0d0;
             --gold: #d4af37;
             --text-muted: #8a8275;
+            --accent-blue: #5fb8e8;
+            --accent-green: #6ecf7f;
         }
 
         body {
@@ -33,100 +35,110 @@
             margin-bottom: 20px;
         }
 
-        .reveal h1 { font-size: 3.2em; }
-        .reveal h2 { font-size: 2em; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 10px; display: inline-block; }
-        .reveal h3 { font-size: 1.3em; color: var(--gold); }
-        .reveal p, .reveal li { font-size: 0.85em; line-height: 1.5; }
+        .reveal h1 { font-size: 3.5em; }
+        .reveal h2 { font-size: 2.2em; border-bottom: 1px solid rgba(212, 175, 55, 0.3); padding-bottom: 10px; display: inline-block; }
+        .reveal h3 { font-size: 1.4em; color: var(--gold); }
+        .reveal p, .reveal li { font-size: 0.85em; line-height: 1.6; }
         
-        .text-muted { color: var(--text-muted); font-size: 0.7em; }
         .text-small { font-size: 0.75em; }
+        .text-muted { color: var(--text-muted); }
+        .text-gold { color: var(--gold); }
 
         /* Стили карточек */
         .card {
-            background: rgba(30, 26, 19, 0.8);
+            background: rgba(30, 26, 19, 0.7);
             border: 1px solid rgba(212, 175, 55, 0.2);
             border-radius: 12px;
-            padding: 20px;
+            padding: 25px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             backdrop-filter: blur(10px);
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
         }
-        .card:hover { transform: translateY(-5px); border-color: var(--gold); }
+        .card:hover { border-color: var(--gold); transform: translateY(-3px); }
+        .card-blue { border-left: 4px solid var(--accent-blue); }
+        .card-green { border-left: 4px solid var(--accent-green); }
 
+        /* Сетки и колонки */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
         .flex-row { display: flex; gap: 20px; align-items: center; justify-content: center; }
         .flex-col { display: flex; flex-direction: column; gap: 15px; }
         .col { flex: 1; }
         .text-left { text-align: left; }
 
-        /* Красивая рамка для скриншота */
-        .screenshot-frame {
-            border: 3px solid var(--gold);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
-            background: #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 5px;
+        /* Блоки кода */
+        .code-block {
+            font-family: 'JetBrains Mono', monospace;
+            background: #050403;
+            border-left: 3px solid var(--gold);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.45em;
+            color: #a9b7c6;
+            text-align: left;
+            overflow-x: auto;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+            line-height: 1.5;
         }
-        .screenshot-frame img {
-            width: 100%;
-            display: block;
-            border-radius: 10px;
-        }
+        .code-block .tag { color: #e8bf6a; }
+        .code-block .attr { color: #bababa; }
+        .code-block .str { color: #6a8759; }
+        .code-block .comment { color: #808080; font-style: italic; }
 
-        /* Стили для иконки */
+        /* Иконка и логотип */
         .app-icon {
-            width: 100px;
-            height: 100px;
-            border-radius: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            margin-bottom: 15px;
+            width: 120px;
+            height: 120px;
+            border-radius: 25px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
             object-fit: cover;
         }
 
-        /* Стили для ссылки */
+        /* Ссылка */
         a {
             color: var(--gold);
             text-decoration: none;
             border-bottom: 1px dashed var(--gold);
             transition: 0.3s;
         }
-        a:hover {
-            color: #fff;
-            border-bottom-color: #fff;
-        }
+        a:hover { color: #fff; border-bottom-color: #fff; }
+
+        /* Мини-диаграмма для опроса */
+        .bar-chart { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .bar-item { display: flex; align-items: center; gap: 10px; font-size: 0.8em; }
+        .bar-fill { height: 10px; background: var(--gold); border-radius: 5px; }
     </style>
 </head>
 <body>
     <div class="reveal">
         <div class="slides">
 
-            <!-- СЛАЙД 1: Титульный (с иконкой) -->
+            <!-- СЛАЙД 1: Титульный -->
             <section data-transition="zoom">
-                <!-- ВСТАВЛЕНА ВАША ИКОНКА -->
+                <!-- Ваша иконка -->
                 <img src="image-_1_-_1_.png" alt="Иконка Afleuron" class="app-icon fragment zoom-in">
                 
                 <h1 class="fragment fade-up">Afleuron</h1>
-                <p style="font-size: 1.1em; color: var(--text-muted); margin-bottom: 30px;" class="fragment fade-up">
-                    Мобильное приложение для изучения английского языка<br>и подготовки к экзаменам
+                <p style="font-size: 1.2em; color: var(--text-muted); margin-bottom: 40px;" class="fragment fade-up">
+                    Исследование неологизмов и создание<br>цифрового инструмента для их изучения
                 </p>
-                <div class="text-muted fragment fade-up">
-                    <p>Автор: Стефаненко Ляйсан, 10 класс</p>
-                    <p>Руководитель: Гирик Ольга Эдуардовна</p>
+                <div class="text-small text-muted fragment fade-up">
+                    <p><strong>Автор:</strong> Стефаненко Ляйсан, 10 класс</p>
+                    <p><strong>Руководитель:</strong> Гирик Ольга Эдуардовна</p>
                 </div>
             </section>
 
             <!-- СЛАЙД 2: Актуальность и проблема -->
             <section data-transition="convex">
-                <h2>Актуальность и проблема</h2>
-                <div class="text-left text-small" style="max-width: 85%; margin: 0 auto;">
-                    <p class="fragment fade-right" style="margin-bottom: 20px;">Английский язык — живая система. Более <strong>1700 слов</strong> в нем придумал Уильям Шекспир. Мы используем слова <em>muggle</em> или <em>lonely</em> каждый день.</p>
-                    
-                    <div class="card fragment zoom-in" style="border-left: 4px solid var(--gold);">
-                        <p><strong>Проблема:</strong> Школьники заучивают слова механически, не понимая логики их образования. Это делает подготовку к экзаменам скучной и неэффективной. <br><br>
-                        <strong>Решение:</strong> Создать умный цифровой инструмент, который объединит теорию и интерактивные тренажеры.</p>
+                <h2>Проблема исследования</h2>
+                <div class="grid-2 text-left">
+                    <div class="card fragment fade-right">
+                        <h3>Актуальность</h3>
+                        <p>Английский язык развивается. Более <strong>1700 слов</strong> придумал Шекспир. Мы используем их каждый день, не зная авторов.</p>
+                    </div>
+                    <div class="card fragment fade-left card-blue">
+                        <h3>Проблема</h3>
+                        <p>В школе слова учат механически. Школьники не понимают логику словообразования, что делает подготовку к ЕГЭ скучной и неэффективной.</p>
                     </div>
                 </div>
             </section>
@@ -137,177 +149,188 @@
                 <div class="flex-row text-left text-small">
                     <div class="col card fragment fade-right" style="border-top: 3px solid var(--gold);">
                         <h3>Цель</h3>
-                        <p>Изучить механизмы словотворчества писателей и разработать мобильное веб-приложение <strong>«Afleuron»</strong> для изучения английского языка.</p>
+                        <p>Изучить механизмы словотворчества писателей и создать на основе этих знаний веб-приложение <strong>«Afleuron»</strong>.</p>
                     </div>
                     <div class="col fragment fade-left">
                         <h3>Задачи</h3>
                         <ul>
-                            <li>Изучить вклад Шекспира, Кэрролла и Роулинг.</li>
-                            <li>Систематизировать слова по способам образования.</li>
-                            <li>Провести опрос школьников.</li>
-                            <li>Создать базу данных и написать код приложения.</li>
-                            <li>Опубликовать приложение в RuStore.</li>
+                            <li>Проанализировать вклад Шекспира, Кэрролла, Роулинг.</li>
+                            <li>Систематизировать неологизмы по методам.</li>
+                            <li>Провести социологический опрос.</li>
+                            <li>Разработать архитектуру и код приложения.</li>
+                            <li>Опубликовать в RuStore.</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- СЛАЙД 4: Теория -->
+            <!-- СЛАЙД 4: Теория (Методы) -->
             <section data-transition="convex">
-                <h2>Секреты словотворчества</h2>
-                <div class="flex-col text-left text-small" style="max-width: 85%; margin: 0 auto;">
-                    <div class="card fragment fade-up" style="border-left: 4px solid var(--gold);">
-                        <strong>У. Шекспир:</strong> Словосложение. <em>eye + ball = eyeball</em>.
+                <h2>Как создаются неологизмы?</h2>
+                <div class="grid-2 text-left text-small">
+                    <div class="card fragment zoom-in">
+                        <h3>Словосложение</h3>
+                        <p>Соединение двух корней. <br><em>eye + ball = <strong>eyeball</strong></em> (У. Шекспир).</p>
                     </div>
-                    <div class="card fragment fade-up" style="border-left: 4px solid var(--gold);">
-                        <strong>Л. Кэрролл:</strong> Блендинг (словослияние). <em>chuckle + snort = chortle</em>.
+                    <div class="card fragment zoom-in">
+                        <h3>Блендинг (Слияние)</h3>
+                        <p>Склеивание частей слов. <br><em>chuckle + snort = <strong>chortle</strong></em> (Л. Кэрролл).</p>
                     </div>
-                    <div class="card fragment fade-up" style="border-left: 4px solid var(--gold);">
-                        <strong>Дж. К. Роулинг:</strong> Авторские неологизмы. <em>muggle, quidditch</em>.
+                    <div class="card fragment zoom-in">
+                        <h3>Аффиксация</h3>
+                        <p>Добавление приставок/суффиксов. <br><em>un- + comfortable = <strong>uncomfortable</strong></em> (У. Шекспир).</p>
                     </div>
-                    <div class="card fragment fade-up" style="border-left: 4px solid var(--gold);">
-                        <strong>Дж. Оруэлл:</strong> Новояз. <em>newspeak, doublethink</em>.
+                    <div class="card fragment zoom-in">
+                        <h3>Авторский вымысел</h3>
+                        <p>Создание новых понятий. <br><em><strong>muggle</strong>, <strong>quidditch</strong></em> (Дж. Роулинг), <em><strong>newspeak</strong></em> (Дж. Оруэлл).</p>
                     </div>
                 </div>
             </section>
 
-            <!-- СЛАЙД 5: Как создавалось приложение (Этап 1) -->
+            <!-- СЛАЙД 5: Ход работы (Опрос) -->
             <section data-transition="slide">
-                <h2>Создание: Проектирование</h2>
-                <div class="flex-row text-left text-small" style="max-width: 90%; margin: 0 auto;">
+                <h2>Ход работы: Анализ аудитории</h2>
+                <div class="flex-row text-left text-small">
                     <div class="col">
-                        <p class="fragment fade-right">Работа над приложением началась с анализа целевой аудитории. Я провела опрос среди 24 учеников 8–11 классов.</p>
-                        <ul class="fragment fade-right" style="font-size: 0.9em;">
-                            <li>52% не знают, какие слова придумали писатели.</li>
-                            <li>65% предпочитают мобильные приложения.</li>
-                            <li>50% считают, что это поможет на ЕГЭ.</li>
-                        </ul>
-                    </div>
-                    <div class="col card fragment zoom-in" style="text-align: center; border: 1px solid var(--gold);">
-                        <h3>Дизайн</h3>
-                        <p>Выбрана премиальная темная тема с золотыми акцентами (5 вариантов цветовых схем).</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- СЛАЙД 6: Как создавалось (Этап 2: Технологии) -->
-            <section data-transition="convex">
-                <h2>Создание: Технологии</h2>
-                <div class="flex-col text-left text-small" style="max-width: 85%; margin: 0 auto;">
-                    <div class="card fragment fade-right" style="padding: 15px;">
-                        <strong>Верстка и дизайн:</strong> HTML5 и CSS3. Использована технология Flexbox для адаптации под любые экраны телефонов.
-                    </div>
-                    <div class="card fragment fade-right" style="padding: 15px;">
-                        <strong>Логика приложения:</strong> JavaScript. Написан алгоритм генерации тестов, случайного выбора слов и работы таймера.
-                    </div>
-                    <div class="card fragment fade-right" style="padding: 15px;">
-                        <strong>Сохранение данных:</strong> Прогресс (избранное, статистика) сохраняется в localStorage. Это позволяет учиться без интернета.
-                    </div>
-                    <div class="card fragment fade-right" style="padding: 15px;">
-                        <strong>Интеграции:</strong> Google Translate API (переводчик) и Web Speech API (озвучка слов).
-                    </div>
-                </div>
-            </section>
-
-            <!-- СЛАЙД 7: Логотип и стиль (Использование второй картинки) -->
-            <section data-transition="zoom">
-                <h2>Визуальный стиль</h2>
-                <div class="flex-row text-left text-small">
-                    <div class="col fragment zoom-in" style="text-align: center;">
-                        <!-- ВСТАВЛЕН ВАШ ЛОГОТИП -->
-                        <img src="image-_1_-_1_.png" alt="Логотип" style="width: 200px; filter: drop-shadow(0 0 20px rgba(212,175,55,0.5));">
-                    </div>
-                    <div class="col fragment fade-left">
-                        <h3>Концепция дизайна</h3>
-                        <p>Логотип приложения — это стилизованное сердце с золотыми узорами. Оно символизирует любовь к учебе и премиальное качество.</p>
-                        <p>Внутри приложения можно менять цветовые темы, но основной стиль остается неизменным: глубокий темный фон и золотые элементы интерфейса.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- СЛАЙД 8: Продукт (Использование первой картинки - скриншота) -->
-            <section data-transition="convex">
-                <h2>Продукт проекта</h2>
-                <div class="flex-row text-left text-small">
-                    <div class="col fragment fade-right">
-                        <ul style="list-style-type: none; margin-left: 0;">
-                            <li>📚 <strong>Грамматика:</strong> 100+ тем ЕГЭ</li>
-                            <li>🃏 <strong>Карточки:</strong> Система интервального повторения (SRS)</li>
-                            <li>🔍 <strong>Словари:</strong> Неологизмы, фразовые глаголы, идиомы</li>
-                            <li>⏱️ <strong>Экзамен:</strong> Тест на время</li>
-                            <li>🌐 <strong>Переводчик</strong> с голосовым вводом</li>
-                        </ul>
-                    </div>
-                    <div class="col fragment zoom-in">
-                        <!-- ВСТАВЛЕН ВАШ СКРИНШОТ -->
-                        <div class="screenshot-frame">
-                            <img src="Screenshot_20261207_183559_com_webapp_a_jvz9_WebViewActivity_edit_25803911784842.jpg" alt="Скриншот приложения">.jpg"
+                        <p class="fragment fade-right">Перед созданием приложения я провела опрос среди <strong>24 учеников</strong> 8–11 классов, чтобы понять их потребности при подготовке к экзаменам.</p>
+                        <div class="bar-chart fragment fade-up">
+                            <div class="bar-item"><span style="width: 80px;">Не знают</span><div class="bar-fill" style="width: 52%;"></div> 52%</div>
+                            <div class="bar-item"><span style="width: 80px;">За приложения</span><div class="bar-fill" style="width: 65%;"></div> 65%</div>
+                            <div class="bar-item"><span style="width: 80px;">Поможет на ЕГЭ</span><div class="bar-fill" style="width: 50%;"></div> 50%</div>
                         </div>
-                    </div
+                    </div>
+                    <div class="col card fragment fade-left card-green" style="text-align: center;">
+                        <h3>Вывод</h3>
+                        <p>Школьникам нужен современный, интерактивный инструмент с элементами геймификации, а не просто скучный учебник.</p>
+                    </div>
                 </div>
             </section>
 
-            <!-- СЛАЙД 9: Практическая значимость -->
+            <!-- СЛАЙД 6: Создание (Архитектура HTML) -->
+            <section data-transition="convex">
+                <h2>Создание: Архитектура (HTML)</h2>
+                <div class="flex-col text-left text-small">
+                    <p class="fragment fade-right">Приложение построено по принципу <strong>SPA (Single Page Application)</strong>. Весь интерфейс загружается один раз, а переключение вкладок происходит мгновенно без перезагрузки страницы.</p>
+                    <div class="code-block fragment fade-up">
+                        <span class="comment">&lt;!-- Пример структуры вкладки --&gt;</span><br>
+                        <span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="str">"panel-grammar"</span> <span class="attr">class</span>=<span class="str">"panel active"</span><span class="tag">&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"grammar-grid"</span> <span class="attr">id</span>=<span class="str">"grammarGrid"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"grammar-content"</span> <span class="attr">id</span>=<span class="str">"grammarContent"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span><br>
+                        <span class="tag">&lt;/div&gt;</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- СЛАЙД 7: Создание (Дизайн CSS) -->
             <section data-transition="slide">
+                <h2>Создание: Дизайн (CSS)</h2>
+                <div class="grid-2 text-left text-small">
+                    <div class="fragment fade-right">
+                        <p>Для создания премиального интерфейса использовались <strong>CSS-переменные</strong> (Custom Properties), что позволило реализовать смену 5 цветовых тем без дублирования кода.</p>
+                        <p>Адаптивность обеспечена через <strong>CSS Flexbox</strong> — приложение подстраивается под любые экраны.</p>
+                    </div>
+                    <div class="code-block fragment fade-left">
+                        <span class="comment">/* Переменные темы */</span><br>
+                        <span class="tag">:root</span> {<br>
+                        &nbsp;&nbsp;<span class="attr">--gold</span>: <span class="str">#d4af37</span>;<br>
+                        &nbsp;&nbsp;<span class="attr">--bg-deep</span>: <span class="str">#0f0d0a</span>;<br>
+                        }<br><br>
+                        <span class="comment">/* Анимация иконки */</span><br>
+                        <span class="tag">@keyframes</span> <span class="attr">spin</span> {<br>
+                        &nbsp;&nbsp;<span class="attr">100%</span> { <span class="attr">transform</span>: <span class="str">rotate(360deg)</span>; }<br>
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <!-- СЛАЙД 8: Создание (Логика JS) -->
+            <section data-transition="convex">
+                <h2>Создание: Логика (JavaScript)</h2>
+                <div class="flex-col text-left text-small">
+                    <p class="fragment fade-right">Написаны алгоритмы для генерации случайных тестов, работы таймера экзамена и системы интервального повторения (SRS).</p>
+                    <div class="code-block fragment fade-up">
+                        <span class="comment">// Функция сохранения прогресса в браузере</span><br>
+                        <span class="tag">const</span> storage = {<br>
+                        &nbsp;&nbsp;<span class="attr">set</span>: (<span class="attr">key</span>, <span class="attr">val</span>) => <span class="attr">localStorage</span>.<span class="attr">setItem</span>(<span class="attr">key</span>, <span class="attr">val</span>),<br>
+                        &nbsp;&nbsp;<span class="attr">get</span>: (<span class="attr">key</span>) => <span class="attr">localStorage</span>.<span class="attr">getItem</span>(<span class="attr">key</span>)<br>
+                        };<br><br>
+                        <span class="comment">// Генерация теста</span><br>
+                        <span class="tag">function</span> <span class="attr">startQuiz</span>(<span class="attr">count</span>) {<br>
+                        &nbsp;&nbsp;<span class="comment">// Выбор слов и перемешивание вариантов...</span><br>
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <!-- СЛАЙД 9: Функционал продукта -->
+            <section data-transition="zoom">
+                <h2>Функционал приложения</h2>
+                <div class="grid-3 text-left text-small">
+                    <div class="card fragment zoom-in">
+                        <h3>📚 База знаний</h3>
+                        <p>100+ тем грамматики, словари неологизмов, идиом и фразовых глаголов.</p>
+                    </div>
+                    <div class="card fragment zoom-in">
+                        <h3>🃏 Тренажеры</h3>
+                        <p>Флеш-карточки и система SRS для эффективного запоминания слов.</p>
+                    </div>
+                    <div class="card fragment zoom-in">
+                        <h3>⏱️ Экзамен</h3>
+                        <p>Смешанный тест на время, имитирующий реальную проверку знаний.</p>
+                    </div>
+                    <div class="card fragment zoom-in">
+                        <h3>🌐 Перевод</h3>
+                        <p>Интеграция с Google Translate и голосовым вводом (Web Speech API).</p>
+                    </div>
+                    <div class="card fragment zoom-in">
+                        <h3>🎨 Дизайн</h3>
+                        <p>5 цветовых тем, плавные анимации и адаптивный интерфейс.</p>
+                    </div>
+                    <div class="card fragment zoom-in">
+                        <h3>💾 Данные</h3>
+                        <p>Прогресс сохраняется в localStorage и не теряется при перезапуске.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- СЛАЙД 10: Практическая значимость -->
+            <section data-transition="convex">
                 <h2>Практическая значимость</h2>
                 <div class="flex-col text-left text-small" style="max-width: 85%; margin: 0 auto;">
-                    <div class="card fragment fade-up" style="border-left: 4px solid var(--gold);">
-                        <p>Приложение можно использовать на уроках английского языка для повторения лексики в игровой форме.</p>
+                    <div class="card fragment fade-up card-green">
+                        <p><strong>Для школьников:</strong> отличный тренажер для подготовки к ОГЭ и ЕГЭ, работающий без интернета.</p>
                     </div>
-                    <div class="card fragment fade-up" style="border-left: 4px solid var(--gold);">
-                        <p>Отличный помощник для самостоятельной подготовки к ОГЭ и ЕГЭ, так как содержит структурированный материал.</p>
+                    <div class="card fragment fade-up card-green">
+                        <p><strong>Для учителей:</strong> можно использовать на уроках для проведения интерактивных викторин.</p>
                     </div>
-                    <div class="card fragment fade-up" style="border-left: 4px solid var(--gold);">
-                        <p>Приложение не требует регистрации, весь прогресс сохраняется локально на устройстве ученика.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- СЛАЙД 10: Выводы -->
-            <section data-transition="convex">
-                <h2>Выводы</h2>
-                <div class="flex-col text-left text-small" style="max-width: 85%; margin: 0 auto;">
-                    <div class="card fragment fade-right" style="border-left: 4px solid var(--gold);">
-                        <p><strong>Цель достигнута:</strong> создано полноценное веб-приложение, которое готовится к публикации в магазине RuStore.</p>
-                    </div>
-                    <div class="card fragment fade-right" style="border-left: 4px solid var(--gold);">
-                        <p><strong>Гипотеза подтверждена:</strong> понимание структуры слов и использование интерактивных карточек ускоряют запоминание.</p>
-                    </div>
-                    <div class="card fragment fade-right" style="border-left: 4px solid var(--gold);">
-                        <p><strong>Перспективы:</strong> добавление режима аудирования, расширение базы слов из кино и видеоигр.</p>
+                    <div class="card fragment fade-up card-green">
+                        <p><strong>Для IT-сферы:</strong> приложение опубликовано в RuStore, разработана политика конфиденциальности по 152-ФЗ.</p>
                     </div>
                 </div>
             </section>
 
-            <!-- СЛАЙД 11: Источники и Политика конфиденциальности -->
+            <!-- СЛАЙД 11: Выводы и Источники -->
             <section data-transition="zoom">
-                <h2>Документация и Источники</h2>
-                <div class="flex-row text-left text-small" style="max-width: 95%; margin: 0 auto;">
-                    
-                    <!-- Левая колонка: Источники -->
-                    <div class="col fragment fade-right">
-                        <h3>Источники</h3>
-                        <ol style="font-size: 0.85em; line-height: 1.6; color: var(--text-muted); padding-left: 20px;">
+                <h2>Выводы и Источники</h2>
+                <div class="grid-2 text-left text-small">
+                    <div class="fragment fade-right">
+                        <h3>Выводы</h3>
+                        <ul>
+                            <li><strong>Цель достигнута:</strong> создано приложение Afleuron.</li>
+                            <li><strong>Гипотеза подтверждена:</strong> понимание структуры слов ускоряет обучение.</li>
+                            <li><strong>Перспективы:</strong> добавление аудирования и игр.</li>
+                        </ul>
+                        <p style="margin-top: 20px;" class="text-gold">Политика конфиденциальности:</p>
+                        <a href="https://stefanenkolaysan-coder.github.io/afleuron_privacy/" target="_blank" style="font-size: 0.8em; word-break: break-all;">Ссылка на документ</a>
+                    </div>
+                    <div class="card fragment fade-left">
+                        <h3>Список литературы</h3>
+                        <ol style="padding-left: 20px;">
                             <li>Аникст, А. А. Шекспир: Ремесло драматурга. — М., 1974.</li>
                             <li>Галинская, И. Л. Льюис Кэрролл и загадки его текстов. — М., 1995.</li>
                             <li>Crystal, D. The Cambridge Encyclopedia of the English Language. — 2018.</li>
-                            <li>Oxford English Dictionary (электронный ресурс).</li>
                         </ol>
                     </div>
-
-                    <!-- Правая колонка: Ссылка на политику -->
-                    <div class="col card fragment zoom-in" style="border: 1px solid var(--gold); text-align: center;">
-                        <h3>Публикация</h3>
-                        <p style="font-size: 0.9em;">Приложение подготовлено к публикации в RuStore. Разработана вся необходимая юридическая документация.</p>
-                        
-                        <p style="margin-top: 20px; font-weight: bold; color: var(--text-muted);">Политика конфиденциальности:</p>
-                        
-                        <!-- ССЫЛКА НА ПОЛИТИКУ -->
-                        <a href="https://stefanenkolaysan-coder.github.io/afleuron_privacy/" target="_blank" style="font-size: 0.8em; word-break: break-all;">
-                            https://stefanenkolaysan-coder.github.io/afleuron_privacy/
-                        </a>
-                    </div>
-
                 </div>
             </section>
 
@@ -324,8 +347,7 @@
     <script>
         Reveal.initialize({
             hash: true,
-            transition: 'convex',
-            transitionSpeed: 'default',
+            transition: 'convex', // 3D-переходы
             backgroundTransition: 'zoom',
             controls: true,
             progress: true,
@@ -335,4 +357,4 @@
         });
     </script>
 </body>
-  </html>
+</html>
